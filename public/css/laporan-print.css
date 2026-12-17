@@ -1,0 +1,764 @@
+
+/* =====================================================================
+   CSS CETAK & PDF REKAP - PLN INTERNTRACK
+   Ukuran kertas: A3 Landscape
+
+   Digunakan untuk:
+   1. Cetak rekap melalui browser.
+   2. PDF rekap menggunakan DomPDF.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. PENGATURAN DASAR
+   ===================================================================== */
+
+@page {
+    size: A3 landscape;
+    margin: 10mm;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    color: #111827;
+    background: #fff !important;
+    font-family: DejaVu Sans, Arial, sans-serif;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tr {
+    page-break-inside: avoid;
+}
+
+
+/* =====================================================================
+   2. PEMBUNGKUS HALAMAN
+   ===================================================================== */
+
+.print-page {
+    width: 100%;
+    color: #111827;
+    background: #fff;
+}
+
+.print-container {
+    width: 100%;
+    color: #111827;
+    background: #fff;
+}
+
+.print-rekap {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+}
+
+
+/* =====================================================================
+   3. HEADER / KOP LAPORAN
+   ===================================================================== */
+
+.header {
+    width: 100%;
+    margin-bottom: 0;
+    text-align: center;
+}
+
+.header-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.header-content {
+    padding: 0 0 8px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.header-content h3 {
+    margin: 0 0 5px;
+    color: #111827;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.report-title {
+    margin-top: 8px;
+    text-align: center;
+}
+
+.report-title h3 {
+    margin: 0 0 4px;
+    color: #111827;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.report-title p {
+    margin: 0;
+    font-size: 10px;
+}
+
+/* Garis pembatas setelah kop laporan */
+.header-divider {
+    width: 100%;
+    margin: 8px 0 15px;
+    border-top: 2px solid #000;
+}
+
+
+/* =====================================================================
+   4. INFORMASI LAPORAN
+   ===================================================================== */
+
+.report-info {
+    width: 100%;
+    margin-bottom: 12px;
+    border-collapse: collapse;
+    font-size: 9px;
+}
+
+.report-info td {
+    padding: 3px 5px;
+    vertical-align: top;
+}
+
+.report-info td:first-child {
+    width: 110px;
+}
+
+.report-info td:nth-child(2) {
+    width: 12px;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   5. HEADER DAN TABEL KEHADIRAN
+   ===================================================================== */
+
+.print-table-wrapper {
+    width: 100%;
+}
+
+.print-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 8px;
+    page-break-inside: auto;
+}
+
+.print-table th,
+.print-table td {
+    padding: 5px 3px;
+    border: 1px solid #64748b;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.print-table thead {
+    display: table-header-group;
+}
+
+.print-table tr {
+    page-break-inside: avoid;
+}
+
+.print-table th {
+    background: #dbeafe !important;
+    color: #123b68 !important;
+    font-weight: bold;
+}
+
+.print-table .main-heading {
+    background: #123b68 !important;
+    color: #fff !important;
+}
+
+.print-table .text-left {
+    text-align: left;
+}
+
+.print-table .nama {
+    min-width: 130px;
+    text-align: left;
+}
+
+.print-table .nama-col {
+    min-width: 125px;
+}
+
+.print-table .bidang-col {
+    min-width: 80px;
+}
+
+
+/* =====================================================================
+   6. KODE KEHADIRAN LAPORAN MENTOR
+   ===================================================================== */
+
+.print-table .kode-hadir {
+    color: #15803d;
+    background: #dcfce7;
+    font-weight: bold;
+}
+
+.print-table .kode-telat {
+    color: #c2410c;
+    background: #ffedd5;
+    font-weight: bold;
+}
+
+.print-table .kode-izin {
+    color: #1d4ed8;
+    background: #dbeafe;
+    font-weight: bold;
+}
+
+.print-table .kode-sakit {
+    color: #854d0e;
+    background: #fef08a;
+    font-weight: bold;
+}
+
+.print-table .kode-alpha {
+    color: #b91c1c;
+    background: #fee2e2;
+    font-weight: bold;
+}
+
+.print-table .kode-empty {
+    color: #64748b;
+}
+
+
+/* =====================================================================
+   7. STATUS DAN TOTAL REKAP SUPERADMIN
+   ===================================================================== */
+
+.print-table .status-h {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.print-table .status-t {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.print-table .status-i {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.print-table .status-s {
+    color: #7c3aed;
+    font-weight: bold;
+}
+
+.print-table .status-a {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.print-table .total-h {
+    background: #f0fdf4 !important;
+}
+
+.print-table .total-t {
+    background: #fffbeb !important;
+}
+
+.print-table .total-i {
+    background: #eff6ff !important;
+}
+
+.print-table .total-s {
+    background: #f5f3ff !important;
+}
+
+.print-table .total-a {
+    background: #fef2f2 !important;
+}
+
+
+/* =====================================================================
+   8. PERTAHANKAN WARNA SAAT DICETAK
+   ===================================================================== */
+
+.print-table th,
+.print-table .main-heading,
+.print-table .total-h,
+.print-table .total-t,
+.print-table .total-i,
+.print-table .total-s,
+.print-table .total-a {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.data-kosong {
+    padding: 15px;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   9. LEGENDA DAN CATATAN KAKI
+   ===================================================================== */
+
+.print-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+.print-legend p {
+    margin-top: 4px;
+}
+
+.legend {
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 8px;
+}
+
+.legend span {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.legend-items {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.legend-items td {
+    padding: 3px 5px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.print-footer {
+    margin-top: 12px;
+    color: #475569;
+    font-size: 9px;
+}
+
+.footer {
+    margin-top: 20px;
+    color: #6b7280;
+    font-size: 8px;
+    text-align: right;
+}
+
+
+/* =====================================================================
+   10. TANDA TANGAN PEMBIMBING
+   ===================================================================== */
+
+.signature {
+    width: 100%;
+    margin-top: 35px;
+    page-break-inside: avoid;
+}
+
+.signature table {
+    width: 230px;
+    margin-left: auto;
+    border-collapse: collapse;
+    font-size: 11px;
+    text-align: center;
+}
+
+.signature td {
+    padding: 3px;
+    border: none;
+}
+
+.signature-cell {
+    text-align: center;
+}
+
+.signature-cell p {
+    margin: 3px 0;
+}
+
+.signature-space {
+    height: 75px;
+}
+
+.signature-name {
+    padding-bottom: 3px;
+    border-bottom: 1px solid #111827;
+}
+
+/* Versi tanda tangan berbentuk blok */
+.print-signature {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 35px;
+    page-break-inside: avoid;
+}
+
+.signature-content {
+    width: 250px;
+    color: #111827;
+    font-size: 12px;
+    text-align: center;
+}
+
+.signature-content p {
+    margin: 0;
+}
+
+.signature-position {
+    margin-top: 5px !important;
+}
+
+
+/* =====================================================================
+   11. PDF REKAP KEHADIRAN DOMPDF
+   ===================================================================== */
+
+.judul {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.judul h3 {
+    margin: 0 0 5px;
+    color: #003b71;
+    font-size: 18px;
+}
+
+.judul strong {
+    font-size: 12px;
+}
+
+.section-title {
+    margin: 15px 0 7px;
+    padding: 7px 9px;
+    background: #003b71;
+    color: #fff;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.identitas td {
+    padding: 5px 7px;
+    border-bottom: 1px solid #dbe2ea;
+}
+
+.identitas td:first-child {
+    width: 130px;
+    font-weight: bold;
+}
+
+.rekap {
+    table-layout: fixed;
+    font-size: 8px;
+}
+
+.rekap th,
+.rekap td {
+    padding: 5px 3px;
+    border: 1px solid #cbd5e1;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.rekap thead th {
+    background: #e8f0f8;
+    color: #003b71;
+    font-weight: bold;
+}
+
+.rekap .nama-col {
+    width: 190px;
+    text-align: left;
+}
+
+.rekap .tanggal-col {
+    width: 25px;
+}
+
+.rekap .total-col {
+    width: 45px;
+}
+
+.rekap tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+
+/* =====================================================================
+   12. KODE STATUS REKAP
+   ===================================================================== */
+
+.kode-h {
+    color: #15803d;
+    background: #dcfce7;
+    font-weight: bold;
+}
+
+.kode-t {
+    color: #c2410c;
+    background: #ffedd5;
+    font-weight: bold;
+}
+
+.kode-i {
+    color: #1d4ed8;
+    background: #dbeafe;
+    font-weight: bold;
+}
+
+.kode-s {
+    color: #854d0e;
+    background: #fef08a;
+    font-weight: bold;
+}
+
+.kode-a {
+    color: #b91c1c;
+    background: #fee2e2;
+    font-weight: bold;
+}
+
+/* Kode di keterangan dibuat seperti label berwarna */
+.legend .kode-h, .legend .kode-t, .legend .kode-i, .legend .kode-s, .legend .kode-a {
+    padding: 1px 6px;
+}
+
+.total-h {
+    color: #15803d;
+    background: #dcfce7;
+    font-weight: bold;
+}
+
+.total-t {
+    color: #c2410c;
+    background: #ffedd5;
+    font-weight: bold;
+}
+
+.total-i {
+    color: #1d4ed8;
+    background: #dbeafe;
+    font-weight: bold;
+}
+
+.total-s {
+    color: #854d0e;
+    background: #fef08a;
+    font-weight: bold;
+}
+
+.total-a {
+    color: #b91c1c;
+    background: #fee2e2;
+    font-weight: bold;
+}
+
+
+/* =====================================================================
+   13. TABEL RIWAYAT
+   ===================================================================== */
+
+.tabel-riwayat {
+    font-size: 9px;
+}
+
+.tabel-riwayat th {
+    padding: 7px 5px;
+    border: 1px solid #cbd5e1;
+    background: #e8f0f8;
+    color: #003b71;
+}
+
+.tabel-riwayat td {
+    padding: 6px 5px;
+    border: 1px solid #cbd5e1;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.kosong {
+    padding: 12px !important;
+    color: #6b7280;
+    text-align: center;
+}
+
+
+/* =====================================================================
+   14. TOMBOL AKSI
+   ===================================================================== */
+
+.print-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.print-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #123b68;
+    color: #fff;
+    cursor: pointer;
+}
+
+.print-actions a {
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #64748b;
+    color: #fff;
+    text-decoration: none;
+}
+
+
+/* =====================================================================
+   15. PENGATURAN CETAK BROWSER
+   ===================================================================== */
+
+@media print {
+    body {
+        margin: 0 !important;
+        background: #fff !important;
+    }
+
+    .print-actions,
+    .navbar,
+    .sidebar,
+    .magang-sidebar,
+    footer {
+        display: none !important;
+    }
+
+    .print-rekap {
+        margin: 0;
+        padding: 0;
+    }
+
+    .print-table-wrapper {
+        overflow: visible !important;
+    }
+    /* ==============================
+   RESPONSIVE MOBILE
+============================== */
+
+@media screen and (max-width: 768px) {
+
+    /* Konten utama */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 15px !important;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 100%;
+        position: relative;
+    }
+
+    /* Judul halaman */
+    h1 {
+        font-size: 22px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    /* Card */
+    .card {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    /* Form */
+    input,
+    select,
+    textarea {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Tabel */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    /* Tombol */
+    button,
+    .btn {
+        max-width: 100%;
+    }
+}
+
+/* Untuk layar HP kecil */
+@media screen and (max-width: 480px) {
+
+    .main-content {
+        padding: 10px !important;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .btn {
+        font-size: 13px;
+    }
+}
+}
+
+/* Keterangan kode kehadiran berwarna (laporan bulanan mentor) */
+.legend-kode { margin-top: 10px; font-size: 10px; }
+.legend-kode .chip { display: inline-block; min-width: 16px; padding: 1px 5px; margin: 0 4px 0 12px; text-align: center; font-weight: bold; }
+.legend-kode .chip.kode-hadir { color: #15803d; background: #dcfce7; }
+.legend-kode .chip.kode-telat { color: #c2410c; background: #ffedd5; }
+.legend-kode .chip.kode-izin { color: #1d4ed8; background: #dbeafe; }
+.legend-kode .chip.kode-sakit { color: #854d0e; background: #fef08a; }
+.legend-kode .chip.kode-alpha { color: #b91c1c; background: #fee2e2; }
+.print-table .kode-menunggu { border: 1px dashed #64748b; }
